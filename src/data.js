@@ -83,7 +83,7 @@ export const featured = [
     kicker: 'Live · Multilingual RAG for farmers',
     oneLiner: 'Tells Indian farmers which government schemes they actually qualify for, and answers their questions in English, Marathi or Hindi with sources.',
     shots: [
-      { src: './work/kisaan-ask.jpg', caption: 'Ask Sahayak answering in Marathi: how to claim crop insurance after a drought, with the scheme documents it used listed as sources.' },
+      { src: './work/kisaan-ask.jpg', caption: 'Ask Sahayak answering in Marathi: how to claim crop insurance after a drought, step by step. Every answer ends with the scheme documents it was built from.' },
       { src: './work/kisaan-eligible.jpg', caption: 'Eligibility results for a 2.5-acre farmer in Maharashtra: 6 of 12 schemes, each with its benefit and the documents to bring.' },
       { src: './work/kisaan-not-eligible.jpg', caption: 'Every “not eligible” comes with the exact reason, decided by the rule engine rather than the LLM.' },
       { src: './work/kisaan-form.jpg', caption: 'A short 4-step form based on the 7/12 land record. Nothing the farmer enters is stored.' },
