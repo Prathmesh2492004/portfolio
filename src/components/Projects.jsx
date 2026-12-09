@@ -15,9 +15,9 @@ export default function Projects({ focus }) {
         {projects.map((p) => (
           <article key={p.id} className={`card${focus && !focus.has(p.id) ? ' dim' : ''}`}>
             {p.image ? (
-              <button className="thumb thumb-btn" onClick={() => open([{ src: p.image, caption: `${p.name}: ${p.desc}` }])} aria-label={`Enlarge ${p.name} screenshot`}>
+              <button className="thumb thumb-btn" onClick={() => open(p.shots || [{ src: p.image, caption: `${p.name}: ${p.desc}` }])} aria-label={`Enlarge ${p.name} screenshot`}>
                 <img src={p.image} alt="" loading="lazy" />
-                <span className="gal-zoom" aria-hidden="true">⤢ Enlarge</span>
+                <span className="gal-zoom" aria-hidden="true">⤢ {p.shots ? `${p.shots.length} screenshots` : 'Enlarge'}</span>
               </button>
             ) : p.flow && (
               <div className="thumb thumb-flow">
