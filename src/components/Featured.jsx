@@ -1,5 +1,6 @@
 import { featured } from '../data'
 import Links from './Links'
+import Gallery from './Gallery'
 
 export default function Featured({ focus }) {
   return (
@@ -37,9 +38,9 @@ export default function Featured({ focus }) {
             <Links links={p.links} />
           </div>
 
-          <figure className="shot">
-            <img src={p.image} alt={p.imageAlt} loading="lazy" />
-          </figure>
+          <div className="shot-col">
+            <Gallery shots={p.shots} name={p.name} />
+          </div>
         </article>
       ))}
     </section>

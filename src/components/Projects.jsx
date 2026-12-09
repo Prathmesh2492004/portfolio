@@ -1,7 +1,9 @@
 import { projects, openSource } from '../data'
 import Links from './Links'
+import { useLightbox } from './Lightbox'
 
 export default function Projects({ focus }) {
+  const open = useLightbox()
   return (
     <section className="wrap section" aria-labelledby="more-h">
       <div className="sec-head">
@@ -13,7 +15,10 @@ export default function Projects({ focus }) {
         {projects.map((p) => (
           <article key={p.id} className={`card${focus && !focus.has(p.id) ? ' dim' : ''}`}>
             {p.image ? (
-              <div className="thumb"><img src={p.image} alt="" loading="lazy" /></div>
+              <button className="thumb thumb-btn" onClick={() => open([{ src: p.image, caption: `${p.name}: ${p.desc}` }])} aria-label={`Enlarge ${p.name} screenshot`}>
+                <img src={p.image} alt="" loading="lazy" />
+                <span className="gal-zoom" aria-hidden="true">⤢ Enlarge</span>
+              </button>
             ) : p.flow && (
               <div className="thumb thumb-flow">
                 <ol className="flow" aria-label="How it works">
