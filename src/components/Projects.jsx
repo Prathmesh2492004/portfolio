@@ -1,6 +1,7 @@
 import { projects, openSource } from '../data'
 import Links from './Links'
 import { useLightbox } from './Lightbox'
+import { LiveTag } from './Live'
 
 export default function Projects({ focus }) {
   const open = useLightbox()
@@ -28,7 +29,7 @@ export default function Projects({ focus }) {
             )}
             <div className="card-body">
               <p className="kicker">{p.tag}</p>
-              <h3>{p.name}</h3>
+              <h3>{p.name}<LiveTag links={p.links} /></h3>
               <p>{p.desc}</p>
               <p className="detail">{p.detail}</p>
               <ul className="chips">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>

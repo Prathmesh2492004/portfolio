@@ -80,7 +80,7 @@ export const featured = [
   {
     id: 'kisaan',
     name: 'KisaanSathi',
-    kicker: 'Live · Multilingual RAG for farmers',
+    kicker: 'Multilingual RAG for farmers',
     oneLiner: 'Tells Indian farmers which government schemes they actually qualify for, and answers their questions in English, Marathi or Hindi with sources.',
     shots: [
       { src: './work/kisaan-ask.jpg', caption: 'Ask Sahayak answering in Marathi: how to claim crop insurance after a drought, step by step. Every answer ends with the scheme documents it was built from.' },
@@ -103,7 +103,7 @@ export const featured = [
     ],
     stack: ['Python', 'FastAPI', 'React + Vite', 'ChromaDB', 'BM25', 'Groq (gpt-oss-120b)', 'Render', 'Vercel'],
     links: [
-      { label: 'Live app', href: 'https://kisaansathi-two.vercel.app', primary: true },
+      { label: 'Live app', href: 'https://kisaansathi-two.vercel.app', primary: true, live: true },
       { label: 'Code', href: 'https://github.com/Prathmesh2492004/KisaanSathi' },
     ],
   },
@@ -125,7 +125,7 @@ export const projects = [
     ],
     stack: ['Python', 'scikit-learn', 'Flask', 'React', 'Vite', 'Vercel'],
     links: [
-      { label: 'Live app', href: 'https://careersage-ai.vercel.app', primary: true },
+      { label: 'Live app', href: 'https://careersage-ai.vercel.app', primary: true, live: true },
       { label: 'Code', href: 'https://github.com/Prathmesh2492004/CareerSageAI' },
     ],
   },
@@ -143,7 +143,7 @@ export const projects = [
     ],
     stack: ['Keras', 'VGG16', 'NumPy', 'Flask', 'Grad-CAM', 'Vercel'],
     links: [
-      { label: 'Live app', href: 'https://brain-tumor-detection-nine-jet.vercel.app', primary: true },
+      { label: 'Live app', href: 'https://prathmesh-brain-tumor.vercel.app', primary: true, live: true },
       { label: 'Code', href: 'https://github.com/Prathmesh2492004/Brain-Tumor-Detection' },
     ],
   },
@@ -187,7 +187,7 @@ export const projects = [
     image: './work/abacus.png',
     stack: ['JavaScript', 'HTML', 'CSS', 'Web Speech API'],
     links: [
-      { label: 'Live app', href: 'https://prathmesh2492004.github.io/abacus-practice-studio/', primary: true },
+      { label: 'Live app', href: 'https://prathmesh2492004.github.io/abacus-practice-studio/', primary: true, live: true },
       { label: 'Code', href: 'https://github.com/Prathmesh2492004/abacus-practice-studio' },
     ],
   },

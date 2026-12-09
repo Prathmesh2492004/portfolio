@@ -1,6 +1,9 @@
+import { LiveUrl } from './Live'
+
 export default function Links({ links, note }) {
   if (!links.length && !note) return null
   return (
+    <>
     <div className="links">
       {links.map((l) => (
         <a
@@ -15,5 +18,7 @@ export default function Links({ links, note }) {
       ))}
       {note && <span className="note">{note}</span>}
     </div>
+    <LiveUrl links={links} />
+    </>
   )
 }

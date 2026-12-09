@@ -1,6 +1,7 @@
 import { featured } from '../data'
 import Links from './Links'
 import Gallery from './Gallery'
+import { LiveTag } from './Live'
 
 export default function Featured({ focus }) {
   return (
@@ -17,7 +18,7 @@ export default function Featured({ focus }) {
         >
           <div className="case-text">
             <p className="kicker">{p.kicker}</p>
-            <h3>{p.name}</h3>
+            <h3>{p.name}<LiveTag links={p.links} /></h3>
             <p className="one">{p.oneLiner}</p>
 
             <ol className="flow" aria-label="How it works">
