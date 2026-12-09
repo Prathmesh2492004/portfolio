@@ -3,7 +3,7 @@
 // ─────────────────────────────────────────────────────────────
 export const NAME = 'Prathmesh Bhilegaonkar'
 export const GITHUB = 'https://github.com/Prathmesh2492004'
-export const LINKEDIN = 'https://www.linkedin.com/in/prathmesh-bhilegaonkar-297ba923'
+export const LINKEDIN = 'https://www.linkedin.com/in/prathmesh-bhilegaonkar-297ba9233'
 export const EMAIL = 'prathmeshbhilegaonkar@gmail.com'
 export const RESUME = './Prathmesh_Bhilegaonkar_Resume.pdf'
 export const LOCATION = 'Pune, India · open to relocation'
