@@ -1,70 +1,31 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import Loader from './components/Loader'
-import ArrowCanvas from './components/ArrowCanvas'
+import { useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import Work from './components/Work'
-import Tools from './components/Tools'
-import WireframeLive from './components/WireframeLive'
-import About from './components/About'
-import Journey from './components/Journey'
+import Featured from './components/Featured'
+import Projects from './components/Projects'
+import Experience from './components/Experience'
+import Skills from './components/Skills'
 import Contact from './components/Contact'
-import AskDemo from './components/AskDemo'
-import Chess from './components/Chess'
-import LiveStats from './components/LiveStats'
-import Footer from './components/Footer'
-import { reducedMotion } from './hooks'
+import { roles } from './data'
 
 export default function App() {
-  const [go, setGo] = useState(false)
-  const [toast, setToast] = useState('')
-  const toastTimer = useRef()
-  const rm = reducedMotion()
-
-  const start = useCallback(() => setGo(true), [])
-  useEffect(() => { if (rm) setGo(true) }, [rm])
-  // The hero's entrance animations key off a "go" class on <html>.
-  useEffect(() => { document.documentElement.classList.toggle('go', go) }, [go])
-
-  // Magnetic buttons (desktop only)
-  useEffect(() => {
-    if (rm || !window.matchMedia('(pointer:fine)').matches) return
-    const move = (e) => {
-      const b = e.target.closest('.mag'); if (!b) return
-      const r = b.getBoundingClientRect()
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px,${(e.clientY - r.top - r.height / 2) * 0.35}px)`
-    }
-    const out = (e) => { const b = e.target.closest('.mag'); if (b && !b.contains(e.relatedTarget)) b.style.transform = '' }
-    document.addEventListener('pointermove', move)
-    document.addEventListener('pointerout', out)
-    return () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerout', out) }
-  }, [rm])
-
-  const showToast = (msg) => {
-    setToast(msg)
-    clearTimeout(toastTimer.current)
-    toastTimer.current = setTimeout(() => setToast(''), 1800)
-  }
+  const [roleKey, setRoleKey] = useState('all')
+  const role = roles.find((r) => r.key === roleKey)
+  // null = show everything at full strength
+  const focus = role.ids ? new Set(role.ids) : null
 
   return (
     <>
-      {!rm && <Loader onDone={start} />}
-      <ArrowCanvas />
+      <a className="skip" href="#work">Skip to work</a>
       <Nav />
-      <main id="top">
-        <Hero go={go} />
-        <Work />
-        <Tools />
-        <AskDemo />
-        <Chess />
-        <WireframeLive />
-        <About />
-        <Journey />
-        <LiveStats />
-        <Contact onCopy={showToast} />
+      <main>
+        <Hero role={role} roleKey={roleKey} onRole={setRoleKey} />
+        <Featured focus={focus} />
+        <Projects focus={focus} />
+        <Experience />
+        <Skills />
+        <Contact />
       </main>
-      <Footer />
-      <div className={`toast${toast ? ' show' : ''}`} role="status">{toast || 'Copied'}</div>
     </>
   )
 }

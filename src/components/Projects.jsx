@@ -1,0 +1,49 @@
+import { projects, openSource } from '../data'
+import Links from './Links'
+
+export default function Projects({ focus }) {
+  return (
+    <section className="wrap section" aria-labelledby="more-h">
+      <div className="sec-head">
+        <p className="eyebrow">More projects</p>
+        <h2 id="more-h">Backend, full-stack and ML</h2>
+      </div>
+
+      <div className="grid">
+        {projects.map((p) => (
+          <article key={p.id} className={`card${focus && !focus.has(p.id) ? ' dim' : ''}`}>
+            {p.image ? (
+              <div className="thumb"><img src={p.image} alt="" loading="lazy" /></div>
+            ) : p.flow && (
+              <div className="thumb thumb-flow">
+                <ol className="flow" aria-label="How it works">
+                  {p.flow.map((s) => <li key={s}>{s}</li>)}
+                </ol>
+              </div>
+            )}
+            <div className="card-body">
+              <p className="kicker">{p.tag}</p>
+              <h3>{p.name}</h3>
+              <p>{p.desc}</p>
+              <p className="detail">{p.detail}</p>
+              <ul className="chips">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+              <Links links={p.links} note={p.note} />
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="oss">
+        <p className="eyebrow">Open source</p>
+        {openSource.map((o) => (
+          <a key={o.href} className="oss-row" href={o.href} target="_blank" rel="noreferrer">
+            <span className="oss-repo">{o.repo}</span>
+            <span className="oss-title">{o.title}</span>
+            <span className="oss-desc">{o.desc}</span>
+            <span className="badge">{o.status}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}

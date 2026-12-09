@@ -1,91 +1,60 @@
-import { useEffect, useRef, useState } from 'react'
-import { reducedMotion, useScroll } from '../hooks'
-import { stats, PHOTO } from '../data'
-import Terminal from './Terminal'
-import useGithub from '../useGithub'
+import { EMAIL, GITHUB, LINKEDIN, LOCATION, RESUME, proof, roles } from '../data'
 
-function Counter({ to, suffix = '', go }) {
-  const [v, setV] = useState(0)
-  useEffect(() => {
-    if (!go) return
-    let raf
-    const t0 = performance.now(), d = 1600
-    const f = (t) => {
-      const p = Math.min(1, (t - t0) / d)
-      setV(Math.round(to * (1 - Math.pow(1 - p, 3))))
-      if (p < 1) raf = requestAnimationFrame(f)
-    }
-    raf = requestAnimationFrame(f)
-    return () => cancelAnimationFrame(raf)
-  }, [go, to])
-  return <b>{v}{suffix}</b>
-}
-
-export default function Hero({ go }) {
-  const gh = useGithub()
-  const wordRef = useRef(null)
-  const portraitRef = useRef(null)
-
-  useScroll(() => {
-    const y = window.scrollY
-    if (reducedMotion() || y > window.innerHeight * 1.2) return
-    if (window.innerWidth > 820) {
-      wordRef.current.style.transform = `translateX(${-y * 0.35}px)`
-      portraitRef.current.style.transform = `translateX(-50%) translateY(${y * 0.18}px)`
-    } else {
-      wordRef.current.style.transform = ''
-      portraitRef.current.style.transform = ''
-    }
-  })
-
+export default function Hero({ role, roleKey, onRole }) {
   return (
-    <section className="hero" id="hero">
-      <div className="hero-tag">
-        <div className="wrap">
-          <span className="mono fade-up d1" style={{ color: 'var(--red)' }}>Software Developer · Data &amp; AI</span>
-          <span className="mono fade-up d1" style={{ color: 'var(--muted)' }}>B.Tech CSE · Class of 2026</span>
-        </div>
+    <section id="top" className="hero wrap">
+      <p className="status">
+        <span className="dot" aria-hidden="true" />
+        Open to full-time roles · Software Developer Intern at Nova IoT System · {LOCATION}
+      </p>
+
+      <h1>
+        I build AI systems<br />
+        <span className="muted-h">and the software that ships them.</span>
+      </h1>
+
+      <p className="lede">
+        I’m Prathmesh, a software engineer working across backend, full-stack and applied AI.
+        My recent work: a code assistant that reviews every pull request on its own, and a
+        multilingual RAG app that real farmers can use today.
+      </p>
+
+      <div className="cta">
+        <a className="btn btn-primary" href="#work">See the work</a>
+        <a className="btn" href={RESUME} target="_blank" rel="noreferrer">Resume (PDF)</a>
+        <a className="link" href={GITHUB} target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a className="link" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a className="link" href={`mailto:${EMAIL}`}>Email</a>
       </div>
 
-      <div className="word" ref={wordRef} aria-label="Portfolio">
-        {'PORTFOLIO'.split('').map((ch, i) => (
-          <span key={i}><i style={{ transitionDelay: `${0.06 * i}s` }}>{ch}</i></span>
+      <ul className="proof" aria-label="Highlights">
+        {proof.map((p) => (
+          <li key={p.v + p.l}>
+            <strong>{p.v}</strong>
+            <span>{p.l}</span>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <div className="portrait" ref={portraitRef}>
-        <div className={`p-card${PHOTO ? ' has-photo' : ''}`}>
-          {PHOTO ? <img src={PHOTO} className="p-photo" alt="Prathmesh Bhilegaonkar" /> : <div className="p-mono"><b>PB</b></div>}
-          <Terminal go={go} />
+      <div className="roles" id="hiring">
+        <p className="eyebrow">Hiring for</p>
+        <div className="tabs" role="tablist" aria-label="Filter work by role">
+          {roles.map((r) => (
+            <button
+              key={r.key}
+              role="tab"
+              aria-selected={roleKey === r.key}
+              className={roleKey === r.key ? 'tab on' : 'tab'}
+              onClick={() => onRole(r.key)}
+            >
+              {r.label}
+            </button>
+          ))}
         </div>
-      </div>
-
-      <div className="hero-left">
-        <div className="wrap">
-          <div className="hl">
-            <span className="hello">Hello, I'm</span>
-            <h1 className="name fade-up d1">PRATHMESH</h1>
-            <div className="role fade-up d2">Developer &amp;<br />Problem Solver</div>
-            <p className="fade-up d3">I build full-stack apps and ML systems in Java, Python and React, from the first data model to the screen people use.</p>
-            <div className="fade-up d4"><a href="#work" className="btn red mag">See my work <span className="ar">→</span></a></div>
-            <div className="loc mono fade-up d4">Pune, India</div>
-          </div>
-          <div className="stats fade-up d3">
-            {stats.map((s) => (
-              <div className="stat" key={s.label.join()}>
-                <Counter to={s.live && gh.profile ? gh.profile[s.live] : s.value} suffix={s.suffix} go={go} />
-                <span>{s.label[0]}<br />{s.label[1]}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="scrollcue">
-        <div className="wrap">
-          <span className="mono"><span className="line" />Scroll to explore</span>
-          <span className="mono">Open to SDE · Data roles</span>
-        </div>
+        <p className="pitch" aria-live="polite">
+          {role.pitch}
+          {role.ids && <> <a href="#work" className="link">Matching projects are highlighted below ↓</a></>}
+        </p>
       </div>
     </section>
   )
