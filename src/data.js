@@ -52,8 +52,13 @@ export const featured = [
     name: 'DevAssist',
     kicker: 'Flagship · AI code assistant + PR reviewer',
     oneLiner: 'Ask questions about any codebase and get answers that cite the exact files and lines. Every pull request gets reviewed automatically.',
-    image: './work/devassist-review.jpg',
-    imageAlt: 'The DevAssist GitHub App posting an automated review on a pull request',
+    shots: [
+      { src: './work/devassist-qa.jpg', caption: 'Ask a question about a repo (here pallets/flask). Every claim cites a file and line range; clicking a citation opens the exact code.' },
+      { src: './work/devassist-review-app.jpg', caption: 'A pull-request review in the DevAssist app: summary, bug and risk counts, and each finding pinned to the changed line.' },
+      { src: './work/devassist-github.jpg', caption: 'The same review posted automatically on GitHub by the DevAssist GitHub App, with no one clicking anything.' },
+      { src: './work/devassist-eval.jpg', caption: 'The metrics page: scores on the 50-question test set (94% right file, 78% correct answers) and review stats.' },
+      { src: './work/devassist-dashboard.jpg', caption: 'Dashboard: add any public GitHub repo and watch it get indexed. pallets/flask is 204 files and 1,255 chunks.' },
+    ],
     flow: ['GitHub webhook', 'FastAPI', 'Celery + Redis', 'tree-sitter chunks', 'pgvector + keyword search', 'LLM', 'Line comments on the PR'],
     points: [
       'Parses repositories with tree-sitter and runs hybrid vector + keyword search in PostgreSQL/pgvector, so answers point to real code.',
@@ -63,8 +68,8 @@ export const featured = [
     ],
     metrics: [
       { v: '94%', l: 'right file found, 50-question eval' },
+      { v: '78%', l: 'answers correct, local 3B model' },
       { v: '200+', l: 'tests in CI' },
-      { v: 'Strict', l: 'mypy, Ruff, coverage gate' },
     ],
     stack: ['Python', 'FastAPI', 'Next.js 15', 'TypeScript', 'PostgreSQL + pgvector', 'Celery', 'Redis', 'Ollama', 'Docker', 'Terraform', 'GitHub Actions'],
     links: [
@@ -77,8 +82,13 @@ export const featured = [
     name: 'KisaanSathi',
     kicker: 'Live · Multilingual RAG for farmers',
     oneLiner: 'Tells Indian farmers which government schemes they actually qualify for, and answers their questions in English, Marathi or Hindi with sources.',
-    image: './work/kisaansathi.png',
-    imageAlt: 'KisaanSathi home page: Every scheme you are owed, in one place',
+    shots: [
+      { src: './work/kisaan-ask.jpg', caption: 'Ask Sahayak answering in Marathi: how to claim crop insurance after a drought, with the scheme documents it used listed as sources.' },
+      { src: './work/kisaan-eligible.jpg', caption: 'Eligibility results for a 2.5-acre farmer in Maharashtra: 6 of 12 schemes, each with its benefit and the documents to bring.' },
+      { src: './work/kisaan-not-eligible.jpg', caption: 'Every “not eligible” comes with the exact reason, decided by the rule engine rather than the LLM.' },
+      { src: './work/kisaan-form.jpg', caption: 'A short 4-step form based on the 7/12 land record. Nothing the farmer enters is stored.' },
+      { src: './work/kisaan-home.jpg', caption: 'The live home page at kisaansathi-two.vercel.app.' },
+    ],
     flow: ['Question + chat history', 'Query rewrite', 'ChromaDB + BM25', 'Grounded answer', 'Number check', 'gov.in search if needed'],
     points: [
       'Eligibility for 12 central and state schemes is decided by a rule engine, not the LLM, so every yes or no comes with the exact reason.',

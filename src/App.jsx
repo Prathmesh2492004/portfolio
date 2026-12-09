@@ -7,6 +7,7 @@ import Experience from './components/Experience'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
 import { roles } from './data'
+import { LightboxProvider } from './components/Lightbox'
 
 export default function App() {
   const [roleKey, setRoleKey] = useState('all')
@@ -15,7 +16,7 @@ export default function App() {
   const focus = role.ids ? new Set(role.ids) : null
 
   return (
-    <>
+    <LightboxProvider>
       <a className="skip" href="#work">Skip to work</a>
       <Nav />
       <main>
@@ -26,6 +27,6 @@ export default function App() {
         <Skills />
         <Contact />
       </main>
-    </>
+    </LightboxProvider>
   )
 }
