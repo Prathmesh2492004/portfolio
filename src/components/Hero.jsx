@@ -15,8 +15,8 @@ export default function Hero({ role, roleKey, onRole }) {
 
       <p className="lede">
         I’m Prathmesh, a software engineer working across backend, full-stack and applied AI.
-        My recent work: a code assistant that reviews every pull request on its own, and a
-        multilingual RAG app that real farmers can use today.
+        My recent work: a code assistant that reviews every pull request on its own, AI agents
+        that diagnose machine faults, and a multilingual RAG app that real farmers can use today.
       </p>
 
       <div className="cta">
