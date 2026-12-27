@@ -5,7 +5,7 @@ export default function Hero({ role, roleKey, onRole }) {
     <section id="top" className="hero wrap">
       <p className="status">
         <span className="dot" aria-hidden="true" />
-        Open to full-time roles · Software Developer Intern at Nova IoT System · {LOCATION}
+        Open to full-time roles · B.Tech CSE 2026 · {LOCATION}
       </p>
 
       <h1>

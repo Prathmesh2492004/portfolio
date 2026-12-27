@@ -13,7 +13,7 @@ export const proof = [
   { v: '94%', l: 'right file found on a 50-question retrieval eval (DevAssist)' },
   { v: '200+', l: 'tests gating every merge in GitHub Actions CI' },
   { v: '3', l: 'languages answered by a live RAG app (EN · मराठी · हिंदी)' },
-  { v: '2', l: 'apps live in production, plus an open-source PR in review' },
+  { v: '5', l: 'apps live online, plus an open-source PR in review' },
 ]
 
 // The role switcher in the hero. `ids` are the projects it highlights.
@@ -26,26 +26,26 @@ export const roles = [
   {
     key: 'sde', label: 'SDE',
     pitch: 'Tested, typed services: background workers, transactional writes, infrastructure as code, and CI that blocks a merge when quality drops.',
-    ids: ['devassist', 'truck', 'dukaan', 'maharaja'],
+    ids: ['devassist', 'factorymind', 'truck', 'dukaan', 'maharaja'],
   },
   {
     key: 'ai', label: 'AI / ML',
-    pitch: 'Retrieval and models I measure instead of eyeballing: hybrid vector + keyword search scored on an eval set, and a CNN at 92% on MRI scans, and a career-recommendation model.',
-    ids: ['devassist', 'kisaan', 'career', 'brain'],
+    pitch: 'Retrieval and models I measure instead of eyeballing: hybrid vector + keyword search scored on an eval set, a CNN at 95% on MRI scans, and a career-recommendation model.',
+    ids: ['devassist', 'factorymind', 'kisaan', 'career', 'brain'],
   },
   {
     key: 'fs', label: 'Full-Stack',
     pitch: 'React and Next.js frontends on FastAPI, Django and Express backends, deployed on Vercel and Render, built for people who are not developers.',
-    ids: ['kisaan', 'career', 'dukaan', 'truck', 'maharaja', 'abacus'],
+    ids: ['factorymind', 'kisaan', 'career', 'dukaan', 'truck', 'maharaja', 'abacus'],
   },
   {
     key: 'agentic', label: 'Agentic AI',
-    pitch: 'LLM systems that act on their own: a GitHub App that reviews every pull-request commit and comments on the lines, and a chat that rewrites queries and searches government sites when its documents run out.',
-    ids: ['devassist', 'kisaan'],
+    pitch: 'LLM systems that take action: agents that diagnose machine faults and plan repairs for a human to approve, a GitHub App that reviews every pull-request commit, and a chat that rewrites queries and searches government sites when its documents run out.',
+    ids: ['factorymind', 'devassist', 'kisaan'],
   },
 ]
 
-// Two flagship projects, shown as case studies.
+// Three flagship projects, shown as case studies.
 export const featured = [
   {
     id: 'devassist',
@@ -75,6 +75,36 @@ export const featured = [
     links: [
       { label: 'Code', href: 'https://github.com/Prathmesh2492004/devassist' },
       { label: 'See it review a PR', href: 'https://github.com/Prathmesh2492004/devassist-playground/pull/1' },
+    ],
+  },
+  {
+    id: 'factorymind',
+    name: 'FactoryMind',
+    kicker: 'IoT · Predictive maintenance with AI agents',
+    oneLiner: 'Watches live machine sensors, spots a fault early, and has AI agents diagnose it and plan the repair. A human approves every work order.',
+    shots: [
+      { src: './work/factorymind-floor.jpg', caption: 'A bearing fault developing on Coolant Pump 1 (simulated). The monitor explains it in plain words: vibration is past the critical limit and temperature is rising.' },
+      { src: './work/factorymind-incident.jpg', caption: 'The agents’ diagnosis with its evidence and sources, and a drafted work order with steps, parts and a technician. Nothing happens until a supervisor approves.' },
+      { src: './work/factorymind-trace.jpg', caption: 'The agent trace: every tool call, its result, the time taken and the tokens used.' },
+      { src: './work/factorymind-chat.jpg', caption: 'Ask the plant: a question about pump-1 answered from live status and incident data.' },
+      { src: './work/factorymind-knowledge.jpg', caption: 'Hybrid search over equipment manuals and past incident reports, by meaning and by keyword.' },
+    ],
+    flow: ['Machine sensors', 'MQTT', 'FastAPI', 'TimescaleDB', 'Anomaly detectors', 'LangGraph agents', 'Human approval'],
+    points: [
+      'Six simulated machines stream readings every second over MQTT. The dashboard updates live over WebSocket.',
+      'Explainable detectors compare each machine with its own normal range, and say in plain words what is wrong.',
+      'LangGraph agents search the equipment manuals, submit a diagnosis with evidence, check parts and technicians, then pause for a supervisor.',
+      'Found and fixed a false alarm on the live site: baselines were mixing readings from before and after a restart. 11 false alarms in 240 simulated restarts became 0.',
+    ],
+    metrics: [
+      { v: '6 of 6', l: 'real bearing faults found (CWRU dataset)' },
+      { v: '0', l: 'false alarms on its held-out healthy data' },
+      { v: '5', l: 'fault types to simulate' },
+    ],
+    stack: ['Python', 'FastAPI', 'LangGraph', 'MQTT', 'TimescaleDB', 'pgvector', 'Next.js', 'TypeScript', 'Groq (gpt-oss-120b)', 'Docker', 'GitHub Actions'],
+    links: [
+      { label: 'Live app', href: 'https://factorymind-eosin.vercel.app', primary: true, live: true },
+      { label: 'Code', href: 'https://github.com/Prathmesh2492004/factorymind' },
     ],
   },
   {
@@ -204,12 +234,12 @@ export const experience = [
   {
     role: 'Software Developer Intern',
     org: 'Nova IoT System',
-    when: 'Aug 2026 – Present',
+    when: 'Aug 2026 – Dec 2026',
     where: 'Pune',
     points: [
-      'Building applications that turn live IoT sensor data into clear, actionable results for end users.',
-      'Building React.js dashboards and visualizations for real-time device data.',
-      'Working with hardware teams to connect device data feeds into the application layer.',
+      'Developed applications that turn live IoT sensor data into clear, actionable results for end users.',
+      'Built React.js dashboards and visualizations for real-time device data.',
+      'Worked with hardware teams to connect device data feeds into the application layer.',
     ],
   },
   {

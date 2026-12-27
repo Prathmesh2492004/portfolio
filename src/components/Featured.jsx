@@ -8,7 +8,7 @@ export default function Featured({ focus }) {
     <section id="work" className="wrap section">
       <div className="sec-head">
         <p className="eyebrow">Selected work</p>
-        <h2>Two projects I’d walk you through first</h2>
+        <h2>Three projects I’d walk you through first</h2>
       </div>
 
       {featured.map((p, i) => (
