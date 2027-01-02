@@ -13,7 +13,7 @@ export const proof = [
   { v: '94%', l: 'right file found on a 50-question retrieval eval (DevAssist)' },
   { v: '200+', l: 'tests gating every merge in GitHub Actions CI' },
   { v: '3', l: 'languages answered by a live RAG app (EN · मराठी · हिंदी)' },
-  { v: '5', l: 'apps live online, plus an open-source PR in review' },
+  { v: '6', l: 'apps live online, plus an open-source PR in review' },
 ]
 
 // The role switcher in the hero. `ids` are the projects it highlights.
@@ -31,7 +31,7 @@ export const roles = [
   {
     key: 'ai', label: 'AI / ML',
     pitch: 'Retrieval and models I measure instead of eyeballing: hybrid vector + keyword search scored on an eval set, a CNN at 95% on MRI scans, and a career-recommendation model.',
-    ids: ['devassist', 'factorymind', 'kisaan', 'career', 'brain'],
+    ids: ['devassist', 'factorymind', 'kisaan', 'career', 'brain', 'rocket'],
   },
   {
     key: 'fs', label: 'Full-Stack',
@@ -175,6 +175,24 @@ export const projects = [
     links: [
       { label: 'Live app', href: 'https://prathmesh-brain-tumor.vercel.app', primary: true, live: true },
       { label: 'Code', href: 'https://github.com/Prathmesh2492004/Brain-Tumor-Detection' },
+    ],
+  },
+  {
+    id: 'rocket',
+    name: 'Rocket Landing',
+    tag: 'Reinforcement learning · Simulation',
+    desc: 'A small neural network that lands a simulated rocket in wind, live in your browser. Push it, tip it or change the wind mid-flight and watch it recover.',
+    detail: 'PPO and backpropagation written from scratch in NumPy. Lands 97% of 2,000 unseen starts on about 20% less fuel than my tuned classical controller, which lands 99.9%. A new sensor and windier training cut strong-wind failures by 75%.',
+    image: './work/rocket-card.jpg',
+    shots: [
+      { src: './work/rocket-descent.jpg', caption: 'Steering back to the pad in a gusty crosswind. The panel shows the network’s live values: 13 inputs, and its choice of throttle and engine angle.' },
+      { src: './work/rocket-touchdown.jpg', caption: 'Ten metres up, slowing down with the legs out. The network is not told the wind speed; it only feels the air pushing on its side.' },
+      { src: './work/rocket-landed.jpg', caption: 'Landed at 0.9 m/s, 4.9 m from the centre of the pad.' },
+    ],
+    stack: ['Python', 'NumPy', 'PPO', 'JavaScript', 'Canvas', 'GitHub Pages'],
+    links: [
+      { label: 'Live app', href: 'https://prathmesh2492004.github.io/rocket-landing/', primary: true, live: true },
+      { label: 'Code', href: 'https://github.com/Prathmesh2492004/rocket-landing' },
     ],
   },
   {
